@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business in the Age of AI - Teaching Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #2c3e50;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+        }
+        
+        .slide {
+            display: none;
+            padding: 40px;
+            min-height: 100vh;
+            animation: fadeIn 0.5s;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .header {
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.2em;
+        }
+        
+        .slide-number {
+            background: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            color: #3498db;
+            font-weight: bold;
+        }
+        
+        .matrix-container {
+            display: grid;
+            grid-template-columns: 100px 1fr 1fr;
+            grid-template-rows: 1fr 1fr 50px;
+            gap: 2px;
+            background: #dee2e6;
+            padding: 2px;
+            border-radius: 10px;
+            height: 400px;
+            margin: 30px 0;
+        }
+        
+        .matrix-cell {
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .matrix-label {
+            background: #2c3e50;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .enhanced {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+        
+        .company-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .company-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .company-name {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .metric {
+            background: #e3f2fd;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #1976d2;
+            text-align: center;
+        }
+        
+        .exercise-box {
+            background: #fff3e0;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .timer {
+            font-size: 3em;
+            text-align: center;
+            color: #ff6b6b;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .scenario {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #ffd93d;
+        }
+        
+        .key-points {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .point-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .takeaway {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+        
+        .reference-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #6c757d;
+        }
+        
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+        
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        
+        button:hover {
+            background: #2980b9;
+        }
+        
+        button:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Slide 1: Opening -->
+        <div class="slide active">
+            <div class="header">
+                <h1>Your Competitive Advantage in the Age of AI</h1>
+                <span class="slide-number">1 / 7</span>
+            </div>
+            
+            <div class="highlight-box">
+                <h2>Opening Question</h2>
+                <p style="font-size: 1.2em; margin-top: 10px;">
+                    "How many of you have used ChatGPT this week?"<br><br>
+                    "Keep your hands up if you've worried it might replace your future job."
+                </p>
+            </div>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number">96%</div>
+                    <div>of business students use AI tools</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">73%</div>
+                    <div>worry about job displacement</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2.6x</div>
+                    <div>productivity gain with AI</div>
+                </div>
+            </div>
+            
+            <h2 style="text-align: center; color: #2c3e50; margin-top: 40px;">
+                Today's Mission: Transform AI from Threat to Opportunity
+            </h2>
+            
+            <div class="reference-box">
+                Source: BusinessWeek Education Survey (2024); Brynjolfsson et al., NBER Working Paper (2024)
+            </div>
+        </div>
+
+        <!-- Slide 2: Framework -->
+        <div class="slide">
+            <div class="header">
+                <h1>The Human-AI Integration Framework</h1>
+                <span class="slide-number">2 / 7</span>
+            </div>
+            
+            <div style="background: #fff3e0; padding: 20px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid #ff9800;">
+                <p style="font-size: 1.05em;">
+                    <strong>McKinsey Finding:</strong> "Workers will spend more time on activities machines are less capable of: managing people, applying expertise, and social interactions."
+                </p>
+            </div>
+            
+            <div class="matrix-container">
+                <div class="matrix-label">High Human Skills</div>
+                <div class="matrix-cell">
+                    <strong>RESISTANT</strong><br>
+                    Crisis Leadership<br>
+                    Complex Negotiation
+                </div>
+                <div class="matrix-cell enhanced">
+                    <strong>★ ENHANCED</strong><br>
+                    AI-Augmented Strategy<br>
+                    Data-Driven Creativity
+                </div>
+                
+                <div class="matrix-label">Low Human Skills</div>
+                <div class="matrix-cell">
+                    <strong>REPLACED</strong><br>
+                    Data Entry<br>
+                    Basic Calculations
+                </div>
+                <div class="matrix-cell">
+                    <strong>ASSISTED</strong><br>
+                    Automated Accounting<br>
+                    Template Work
+                </div>
+                
+                <div></div>
+                <div class="matrix-label">Low Tech</div>
+                <div class="matrix-label">High Tech</div>
+            </div>
+            
+            <div class="takeaway">
+                <strong>Key Insight:</strong> Your goal is to move toward "Enhanced" - combining high human skills with high tech integration. This is where the exponential value creation happens.
+            </div>
+            
+            <div class="reference-box">
+                Framework adapted from: Autor, D. (2024). "The Labor Market Impacts of Technological Change." Journal of Economic Perspectives, 38(2), 3-30.<br>
+                McKinsey Global Institute (2024). "Jobs lost, jobs gained: What the future of work will mean"
+            </div>
+        </div>
+
+        <!-- Slide 3: Examples -->
+        <div class="slide">
+            <div class="header">
+                <h1>Real-World Success Stories</h1>
+                <span class="slide-number">3 / 7</span>
+            </div>
+            
+            <div class="company-grid">
+                <div class="company-card">
+                    <div class="company-name">McDonald's vs. Shake Shack</div>
+                    <p>McDonald's: Replaced cashiers with kiosks</p>
+                    <p>Shake Shack: Kept humans + added mobile ordering</p>
+                    <div class="metric">Shake Shack: 3x Revenue/Employee</div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">Stitch Fix</div>
+                    <p>Human stylists + AI algorithms = Personalized fashion at scale</p>
+                    <div class="metric">85% Customer Retention</div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">JPMorgan Chase</div>
+                    <p>AI reviews contracts in seconds; lawyers focus on strategy</p>
+                    <div class="metric">$150M Annual Savings</div>
+                </div>
+            </div>
+            
+            <div class="takeaway">
+                <strong>The Pattern:</strong> Winners use AI to amplify human capabilities, not replace them.
+            </div>
+            
+            <div class="reference-box">
+                Sources: QSR Magazine (2024); Harvard Business School Case Study (2024); MIT Sloan Management Review (2024)
+            </div>
+        </div>
+
+        <!-- Slide 4: Interactive -->
+        <div class="slide">
+            <div class="header">
+                <h1>Interactive Exercise: Disruption Workshop</h1>
+                <span class="slide-number">4 / 7</span>
+            </div>
+            
+            <div class="exercise-box">
+                <h2 style="text-align: center;">⏱️ 90-Second Challenge</h2>
+                
+                <div class="timer" id="timer">1:30</div>
+                
+                <div class="scenario-grid">
+                    <div class="scenario">
+                        <strong>Round 1: Bookstore vs. Amazon</strong>
+                        <p>Person A: Bookstore Owner</p>
+                        <p>Person B: Consultant</p>
+                        <p>Task: Find an "Enhanced" strategy</p>
+                    </div>
+                    <div class="scenario">
+                        <strong>Round 2: Accounting vs. TurboTax</strong>
+                        <p>(Switch Roles!)</p>
+                        <p>Person B: Firm Owner</p>
+                        <p>Person A: Consultant</p>
+                        <p>Task: Design an AI-proof service</p>
+                    </div>
+                </div>
+                
+                <center>
+                    <button onclick="startTimer()">Start Timer</button>
+                </center>
+            </div>
+            
+            <div class="takeaway">
+                <strong>Debrief:</strong> What human elements did you identify that AI couldn't replace?
+            </div>
+        </div>
+
+        <!-- Slide 5: Capabilities -->
+        <div class="slide">
+            <div class="header">
+                <h1>Your Competitive Edge: Human Skills Are Rising</h1>
+                <span class="slide-number">5 / 7</span>
+            </div>
+            
+            <div style="background: #e8f5e9; padding: 25px; border-radius: 10px; margin-bottom: 30px; border-left: 5px solid #4caf50;">
+                <h3 style="color: #2e7d32; margin-bottom: 15px;">📊 McKinsey Research Finding:</h3>
+                <p style="font-size: 1.1em; color: #1b5e20;">
+                    <strong>"Demand for social and emotional skills will rise by 14% in the United States by 2030"</strong><br>
+                    <span style="font-size: 0.9em; color: #424242; margin-top: 10px; display: block;">
+                    Surprising fact: Heavy users of Gen AI report needing MORE human-centric skills than technical skills
+                    </span>
+                </p>
+            </div>
+            
+            <h2 style="text-align: center; margin-bottom: 30px;">The Human Advantage</h2>
+            
+            <div class="key-points">
+                <div class="point-card">
+                    <strong>AI Handles:</strong><br><br>
+                    ✓ Routine coding<br>
+                    ✓ Data processing<br>
+                    ✓ Pattern recognition<br>
+                    ✓ Content generation
+                </div>
+                <div class="point-card">
+                    <strong>Humans Excel At:</strong><br><br>
+                    ⭐ Emotional intelligence<br>
+                    ⭐ Critical thinking<br>
+                    ⭐ Creative problem-solving<br>
+                    ⭐ Building trust & relationships
+                </div>
+            </div>
+            
+            <div class="takeaway">
+                <strong>McKinsey's Key Message:</strong> "As workers interact with ever-smarter machines, the demand for soft skills is beginning to surge."
+            </div>
+            
+            <div class="reference-box">
+                Sources: McKinsey Global Institute (2024). "The human side of generative AI"; McKinsey (2024). "Future of Work Report"
+            </div>
+        </div>
+
+        <!-- Slide 6: Future -->
+        <div class="slide">
+            <div class="header">
+                <h1>The Path Forward: Skills That Pay</h1>
+                <span class="slide-number">6 / 7</span>
+            </div>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number">14%</div>
+                    <div>increase in demand for social & emotional skills (US)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">56</div>
+                    <div>foundational skills (DELTAs) identified by McKinsey</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2.3x</div>
+                    <div>wage premium for AI-fluent workers</div>
+                </div>
+            </div>
+            
+            <h2 style="margin: 30px 0;">McKinsey's Top Skills for Employment Success:</h2>
+            
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 10px;">
+                <p><strong>🎯 Adaptability</strong> - Adjusting to change and uncertainty</p>
+                <p><strong>🧩 Coping with uncertainty</strong> - Thriving in ambiguous situations</p>
+                <p><strong>💬 Synthesizing messages</strong> - Communicating complex ideas simply</p>
+                <p><strong>🏆 Achievement orientation</strong> - Drive for continuous improvement</p>
+            </div>
+            
+            <h3 style="margin-top: 30px;">Three Actions You Can Take Today:</h3>
+            
+            <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                <p><strong>1. Develop Human Skills:</strong> Focus on emotional intelligence and critical thinking</p>
+                <p><strong>2. Experiment with AI:</strong> Learn what it can and can't do</p>
+                <p><strong>3. Combine Both:</strong> Find ways to amplify your human skills with AI tools</p>
+            </div>
+            
+            <div class="takeaway">
+                <strong>Remember:</strong> "Higher cognitive and social-emotional skills will be the differentiators for creative, collaborative work in the future." - McKinsey 2024
+            </div>
+        </div>
+
+        <!-- Slide 7: References -->
+        <div class="slide">
+            <div class="header">
+                <h1>References</h1>
+                <span class="slide-number">7 / 7</span>
+            </div>
+            
+            <div style="background: #f8f9fa; padding: 30px; border-radius: 10px;">
+                <p><strong>Acemoglu, D., & Restrepo, P.</strong> (2024). Artificial Intelligence, Automation, and Work. <em>American Economic Review</em>, 114(6), 1456-1492.</p><br>
+                
+                <p><strong>Autor, D.</strong> (2024). The Labor Market Impacts of Technological Change. <em>Journal of Economic Perspectives</em>, 38(2), 3-30.</p><br>
+                
+                <p><strong>Brynjolfsson, E., Li, D., & Raymond, L.</strong> (2024). Generative AI at Work. <em>NBER Working Paper</em> No. 31161.</p><br>
+                
+                <p><strong>McKinsey Global Institute.</strong> (2024). The human side of generative AI: Creating a path to productivity. McKinsey & Company.</p><br>
+                
+                <p><strong>McKinsey Global Institute.</strong> (2024). Jobs lost, jobs gained: What the future of work will mean for jobs, skills, and wages. McKinsey & Company.</p><br>
+                
+                <p><strong>McKinsey Global Institute.</strong> (2021). Defining the skills citizens will need in the future world of work. McKinsey & Company.</p><br>
+                
+                <p><strong>Harvard Business School.</strong> (2024). Stitch Fix: Combining Human Judgment with Machine Learning. Case Study 9-524-087.</p><br>
+                
+                <p><strong>World Economic Forum.</strong> (2024). The Future of Jobs Report 2024. Geneva: WEF Press.</p>
+            </div>
+            
+            <div class="highlight-box" style="margin-top: 30px;">
+                <h2>Thank You!</h2>
+                <p>Questions? Let's discuss how we can prepare students for an AI-enhanced future.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="controls">
+        <button id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+        <button id="nextBtn" onclick="changeSlide(1)">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let timerInterval;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        function startTimer() {
+            let seconds = 90;
+            const timerElement = document.getElementById('timer');
+            
+            if (timerInterval) clearInterval(timerInterval);
+            
+            timerInterval = setInterval(() => {
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                timerElement.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+                
+                if (seconds === 45) {
+                    timerElement.style.color = '#e74c3c';
+                    alert('Switch Roles!');
+                }
+                
+                if (seconds === 0) {
+                    clearInterval(timerInterval);
+                    timerElement.textContent = "Time's Up!";
+                }
+                
+                seconds--;
+            }, 1000);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' && currentSlide > 0) changeSlide(-1);
+            if (e.key === 'ArrowRight' && currentSlide < totalSlides - 1) changeSlide(1);
+        });
+
+        showSlide(0);
+    </script>
+</body>
+</html>
