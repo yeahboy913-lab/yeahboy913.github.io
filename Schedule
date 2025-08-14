@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easterseals Irvine Remodel Schedule</title>
+    <style>
+        @media print {
+            body {
+                margin: 0;
+                padding: 10px;
+            }
+            .container {
+                max-width: 100%;
+            }
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+        }
+        
+        h2 {
+            color: #34495e;
+            font-size: 20px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            background-color: #ecf0f1;
+            padding: 10px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .project-info {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .project-info strong {
+            color: #2c3e50;
+            display: inline-block;
+            width: 150px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 15px 10px;
+            text-align: left;
+            font-weight: bold;
+            font-size: 15px;
+        }
+        
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .phase-header {
+            background-color: #2c3e50 !important;
+            color: white;
+            font-weight: bold;
+            font-size: 15px;
+        }
+        
+        .phase-header td {
+            padding: 12px 10px;
+        }
+        
+        .sub-task {
+            padding-left: 30px !important;
+        }
+        
+        .hold-phase {
+            background-color: #fff3cd;
+        }
+        
+        .important-note {
+            background-color: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+            font-size: 15px;
+        }
+        
+        .important-note h3 {
+            color: #856404;
+            margin-top: 0;
+            font-size: 18px;
+        }
+        
+        .timeline-visual {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .timeline-bar {
+            display: flex;
+            width: 100%;
+            height: 40px;
+            margin: 20px 0;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-segment {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 0 5px;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>EASTERSEALS IRVINE REMODEL PROJECT SCHEDULE</h1>
+        <h2 style="text-align: center; background: none; border: none; color: #34495e;">SBS, ABA, and START Programs</h2>
+        
+        <div class="project-info">
+            <div style="margin-bottom: 10px;">
+                <strong>Total Duration:</strong> 491 days
+            </div>
+            <div style="margin-bottom: 10px;">
+                <strong>Project Start:</strong> Friday, May 24, 2024
+            </div>
+            <div style="margin-bottom: 10px;">
+                <strong>Project Finish:</strong> Friday, May 8, 2026
+            </div>
+            <div>
+                <strong>Schedule Date:</strong> Thursday, August 14, 2025
+            </div>
+        </div>
+
+        <div class="timeline-visual">
+            <h3 style="margin-top: 0; color: #2c3e50;">Project Timeline Overview</h3>
+            <div class="timeline-bar">
+                <div class="timeline-segment" style="background-color: #3498db; width: 13%;">Design<br>(May-Aug '24)</div>
+                <div class="timeline-segment" style="background-color: #f39c12; width: 14%;">HOLD<br>(Aug-Dec '24)</div>
+                <div class="timeline-segment" style="background-color: #e74c3c; width: 36%;">Permitting<br>(Jan-Sep '25)</div>
+                <div class="timeline-segment" style="background-color: #9b59b6; width: 5%;">Bidding<br>(Sep-Oct '25)</div>
+                <div class="timeline-segment" style="background-color: #27ae60; width: 24%;">Construction<br>(Oct '25-Apr '26)</div>
+                <div class="timeline-segment" style="background-color: #34495e; width: 8%;">Fit-up<br>(Apr-May '26)</div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 5%;">ID</th>
+                    <th style="width: 35%;">Task Name</th>
+                    <th style="width: 15%;">Duration</th>
+                    <th style="width: 15%;">Start</th>
+                    <th style="width: 15%;">Finish</th>
+                    <th style="width: 15%;">Status/Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="phase-header">
+                    <td>1</td>
+                    <td><strong>EASTERSEALS IRVINE REMODEL - SBS, ABA, and START</strong></td>
+                    <td><strong>491 days</strong></td>
+                    <td><strong>Fri 5/24/24</strong></td>
+                    <td><strong>Fri 5/8/26</strong></td>
+                    <td><strong>MASTER PROJECT</strong></td>
+                </tr>
+                
+                <!-- Schematic Design -->
+                <tr>
+                    <td>2</td>
+                    <td><strong>Schematic Design</strong></td>
+                    <td>21 days</td>
+                    <td>Fri 5/24/24</td>
+                    <td>Thu 6/27/24</td>
+                    <td>Complete</td>
+                </tr>
+                
+                <!-- Design Development -->
+                <tr>
+                    <td>11</td>
+                    <td><strong>Design Development</strong></td>
+                    <td>42 days</td>
+                    <td>Fri 6/28/24</td>
+                    <td>Tue 8/27/24</td>
+                    <td>Complete</td>
+                </tr>
+                
+                <!-- PROJECT HOLD -->
+                <tr class="hold-phase">
+                    <td>27</td>
+                    <td><strong>PROJECT HOLD for MARCOM and Scope Alignment</strong></td>
+                    <td>71 days</td>
+                    <td>Tue 8/27/24</td>
+                    <td>Fri 12/6/24</td>
+                    <td>In Progress</td>
+                </tr>
+                
+                <!-- Construction Documents -->
+                <tr>
+                    <td>28</td>
+                    <td><strong>Construction Documents</strong></td>
+                    <td>20 days</td>
+                    <td>Mon 12/9/24</td>
+                    <td>Wed 1/15/25</td>
+                    <td>Upcoming</td>
+                </tr>
+                
+                <!-- Tenant Improvement Permitting -->
+                <tr class="phase-header">
+                    <td>39</td>
+                    <td><strong>TENANT IMPROVEMENT PERMITTING</strong></td>
+                    <td><strong>178 days</strong></td>
+                    <td><strong>Thu 1/16/25</strong></td>
+                    <td><strong>Fri 9/26/25</strong></td>
+                    <td><strong>CRITICAL PATH</strong></td>
+                </tr>
+                
+                <tr>
+                    <td>40</td>
+                    <td class="sub-task">Submit to City of Irvine</td>
+                    <td>1 day</td>
+                    <td>Thu 1/16/25</td>
+                    <td>Thu 1/16/25</td>
+                    <td></td>
+                </tr>
+                
+                <tr>
+                    <td>41</td>
+                    <td class="sub-task">Intake</td>
+                    <td>3 days</td>
+                    <td>Fri 1/17/25</td>
+                    <td>Tue 1/21/25</td>
+                    <td></td>
+                </tr>
+                
+                <tr>
+                    <td>42</td>
+                    <td class="sub-task">Initial Review</td>
+                    <td>15 days</td>
+                    <td>Wed 1/22/25</td>
+                    <td>Tue 2/11/25</td>
+                    <td></td>
+                </tr>
+                
+                <tr>
+                    <td>43</td>
+                    <td class="sub-task">Design Team Response</td>
+                    <td>15 days</td>
+                    <td>Wed 2/12/25</td>
+                    <td>Tue 3/4/25</td>
+                    <td></td>
+                </tr>
+                
+                <tr>
+                    <td>44</td>
+                    <td class="sub-task">Backcheck Review - Irvine</td>
+                    <td>17 days</td>
+                    <td>Wed 3/5/25</td>
+                    <td>Thu 3/27/25</td>
+                    <td></td>
+                </tr>
+                
+                <tr>
+                    <td>45</td>
+                    <td class="sub-task">Design Team Response</td>
+                    <td>3.6 mons</td>
+                    <td>Fri 3/28/25</td>
+                    <td>Thu 7/10/25</td>
+                    <td></td>
+                </tr>
+                
+                <tr>
+                    <td>46</td>
+                    <td class="sub-task">Planning Coordination and Landscape Scope Update (with ESSC)</td>
+                    <td>3.6 mons</td>
+                    <td>Fri 3/28/25</td>
+                    <td>Thu 7/10/25</td>
+                    <td></td>
+                </tr>
+                
+                <tr>
+                    <td>47</td>
+                    <td class="sub-task">Backcheck Review - Irvine</td>
+                    <td>15 days</td>
+                    <td>Fri 7/11/25</td>
+                    <td>Thu 7/31/25</td>
+                    <td></td>
+                </tr>
+                
+                <tr>
+                    <td>48</td>
+                    <td class="sub-task">Design Team Response</td>
+                    <td>15 days</td>
+                    <td>Fri 8/1/25</td>
+                    <td>Thu 8/21/25</td>
+                    <td></td>
+                </tr>
+                
+                <tr>
+                    <td>49</td>
+                    <td class="sub-task">Ongoing Outdoor Area/Minor CUP Coordination (by ESSC)</td>
+                    <td>1 mon</td>
+                    <td>Fri 8/22/25</td>
+                    <td>Fri 9/19/25</td>
+                    <td>To Be Confirmed</td>
+                </tr>
+                
+                <tr>
+                    <td>50</td>
+                    <td class="sub-task">Obtain Permit (pending minor CUP)</td>
+                    <td>5 days</td>
+                    <td>Mon 9/22/25</td>
+                    <td>Fri 9/26/25</td>
+                    <td></td>
+                </tr>
+                
+                <!-- Bidding and Negotiations -->
+                <tr class="phase-header">
+                    <td>51</td>
+                    <td><strong>BIDDING AND NEGOTIATIONS</strong></td>
+                    <td><strong>25 days</strong></td>
+                    <td><strong>Mon 9/22/25</strong></td>
+                    <td><strong>Fri 10/24/25</strong></td>
+                    <td></td>
+                </tr>
+                
+                <tr>
+                    <td>52</td>
+                    <td class="sub-task">Bid Period (ESSC to determine)</td>
+                    <td>20 days</td>
+                    <td>Mon 9/22/25</td>
+                    <td>Fri 10/17/25</td>
+                    <td></td>
+                </tr>
+                
+                <tr>
+                    <td>53</td>
+                    <td class="sub-task">Contracting (ESSC and selected GC)</td>
+                    <td>5 days</td>
+                    <td>Mon 10/20/25</td>
+                    <td>Fri 10/24/25</td>
+                    <td></td>
+                </tr>
+                
+                <!-- Construction -->
+                <tr class="phase-header">
+                    <td>54</td>
+                    <td><strong>CONSTRUCTION (GC to confirm)</strong></td>
+                    <td><strong>120 days</strong></td>
+                    <td><strong>Mon 10/27/25</strong></td>
+                    <td><strong>Fri 4/10/26</strong></td>
+                    <td></td>
+                </tr>
+                
+                <!-- Fit up and Furnishings -->
+                <tr class="phase-header">
+                    <td>55</td>
+                    <td><strong>FIT UP AND FURNISHINGS</strong></td>
+                    <td><strong>20 days</strong></td>
+                    <td><strong>Mon 4/13/26</strong></td>
+                    <td><strong>Fri 5/8/26</strong></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="important-note">
+            <h3>⚠️ CRITICAL NOTE</h3>
+            <p><strong>Boulder has shown an assumption around timing on the Minor CUP coordination efforts being managed by ESSC. The resolution of the Minor CUP with City of Irvine will dictate when the building permit will be ready for the selected General Contractor to begin work.</strong></p>
+        </div>
+        
+        <div class="footer">
+            <p><strong>Project:</strong> ESSC Irvine CoE | <strong>Date:</strong> Thu 8/14/25</p>
+            <p>2024-08-02 ESSC Irvine</p>
+        </div>
+    </div>
+</body>
+</html>
